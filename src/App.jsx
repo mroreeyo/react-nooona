@@ -35,17 +35,42 @@ function App() {
     return randomNum
   }
 
+  const wins = {
+    scissors: 'paper',
+    rock: 'scissors',
+    paper: 'rock'
+  }
+
+  const judgement = (userChoice, computerChoice) => {
+    if(wins[userChoice.name] === computerChoice.name){
+      return 'win'
+    }else if(userChoice.name === computerChoice.name){
+      return 'tie'
+    }else return 'lose'
+  }
+
+  const invert = (result) => {
+    if(result === 'win') return 'lose'
+    if(result === 'lose') return 'win'
+    return 'tie';
+  }
+
+  
+
   const play = (userChoice) => {
-    setUserSelect(choice[userChoice])
-    setComputerSelect(randomChoice())
-    judgement(choice[userChoice], randomChoice())
+    const user = choice[userChoice];
+    const computer = randomChoice();
+    setUserSelect(user)
+    setComputerSelect(computer)
+    const r = judgement(user, computer)
+    setResult(r)
   }
 
   return (
     <div>
       <div className='main'>
         <Box title="나" item={userSelect} result={result}/>
-        <Box title="컴퓨터" item={computerSelect} result={result}/>
+        <Box title="컴퓨터" item={computerSelect} result={invert(result)}/>
       </div>
       <div className='main'>
         <button onClick={()=> play("scissors")}>가위</button>

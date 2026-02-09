@@ -3,7 +3,10 @@ import React from 'react'
 const Box = (props) => {
     console.log(props)
   return (
-    <div className="box">
+    <div className="box" style={{
+        borderColor: props.result==="win" ?
+         "yellow" : 
+         props.result==="lose" ? "red" : "black"}}>
         <h1>{props.title}</h1>
         <img className='item-img' src={props.item && props.item.img}/>
         <h2>{props.result}</h2>
